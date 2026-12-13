@@ -47,3 +47,9 @@ Mobile: separate Sit and Crouch buttons. Player can nudge a dropped book with th
 All three books can be picked up. Blanket: E on blanket or B / И aimed at bed. Axe in wardrobe; LMB (or G / П, mobile Attack) hits window (3), monitor (4) and wall sections (5). Wall damage is staged tint plus removal, not fracture simulation. Player stays on safe walkable area. Items can be thrown over railings and disappear below the platform; reset restores them. Updated entrance casing, platform grid and shadow bias to reduce flickering. Additional books and axe use simplified upright box physics; original book retains rotation. Visual verification on devices still required.
 
 Broken front wall sections no longer block passage onto platform; room side/back edges retain safe player boundaries. Glass blocks loose items until broken.
+
+
+## Patch 1.6 — Physics & Audio
+All movable objects now use one approximate rigid-body solver: mass-dependent throws and pairwise impulses, rotating AABB bounds, gravity, friction, restitution and sleep. Wall sections spawn physical rubble; left-wall picture and back-wall frame/curtains detach. Web Audio procedural spatial sound, surface-dependent steps, impacts, doors, switches and volume control. Not a full OBB/SAT or mesh physics solver; sounds synthesized, not recordings. Existing reset restores items and attachments.
+
+Door trim sections and the entrance door detach with their respective supports. Door mass 12 kg; large detached fixtures cannot be carried. Some rubble falls inward and some off the platform. Audio has a noise/tone mixer and a 22-voice limit.
