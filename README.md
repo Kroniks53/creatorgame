@@ -24,3 +24,11 @@ WASD — движение, мышь — обзор, E — действие, Shif
 - Visible articulated first-person arms, hands, legs and shoes; toggle in settings. Side notifications instead of central popups.
 
 Mobile: separate Sit and Crouch buttons. Player can nudge a dropped book with their feet. Mattress support extends to the edge of the player collider, then the player falls to the floor.
+
+
+## Patch 1.3 — Interaction & Camera
+- Exact ray/triangle interaction with BVH acceleration; non-interactive geometry occludes the target. Window opening has a virtual picking plane within the actual aperture (no glass mesh yet).
+- V / М or mobile Camera: first/third person. Camera is clipped by scene geometry and can temporarily return to first person in tight spaces.
+- Procedurally rigged full stylized body with continuous tapered limbs, clothing, shoes, hands with fingers, head and face; first-person hides head and optionally body.
+- C / С toggles sneaking; hold Ctrl to sneak; mobile Sneak toggles. X still sits on floor.
+- Room expansion, additional books, blanket and axe/destruction are separate future patches.
