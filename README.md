@@ -15,3 +15,12 @@ WASD — движение, мышь — обзор, E — действие, Shif
 - Коллизии стен, кровати, стола, кресла, шкафа, створок и положенной на пол книги; движения ограничены приближёнными коллайдерами.
 - Можно сесть, лечь, открыть шкаф с анимированными створками, взять книгу и положить её на стол или пол. Предметы не используют полноценный физический движок.
 - Исправлена обработка указателя и кэширование обновлений. Если Pointer Lock запрещён браузером, обзор работает без удержания кнопки, но ограничен границами окна.
+
+
+## Physics & body update 1.2
+- RMB: throw held book; Q: release it; mobile equivalents. Substepped gravity, approximate rotating-box collisions, rebound, friction and rest against room furniture. Not a full rigid-body physics engine.
+- Rebuilt book stack to avoid coplanar overlapping geometry.
+- Jump onto the mattress, land and walk on it; E sits on bed in daylight or sleeps at night. F sleeps near bed at night. X sits on floor, C/Ctrl crouches, E stands. Sleep transitions to morning.
+- Visible articulated first-person arms, hands, legs and shoes; toggle in settings. Side notifications instead of central popups.
+
+Mobile: separate Sit and Crouch buttons. Player can nudge a dropped book with their feet. Mattress support extends to the edge of the player collider, then the player falls to the floor.
