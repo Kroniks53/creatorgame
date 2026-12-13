@@ -41,3 +41,9 @@ Mobile: separate Sit and Crouch buttons. Player can nudge a dropped book with th
 - Physics is approximate upright box collision and stacking; no full rigid-body rotation for cubes or fruit. Room books retain existing physics.
 
 - Player collides with props, can nudge floor cubes by walking into them and can jump on a cube. Books also collide with loose sandbox props.
+
+
+## Patch 1.5 — Room interactions
+All three books can be picked up. Blanket: E on blanket or B / И aimed at bed. Axe in wardrobe; LMB (or G / П, mobile Attack) hits window (3), monitor (4) and wall sections (5). Wall damage is staged tint plus removal, not fracture simulation. Player stays on safe walkable area. Items can be thrown over railings and disappear below the platform; reset restores them. Updated entrance casing, platform grid and shadow bias to reduce flickering. Additional books and axe use simplified upright box physics; original book retains rotation. Visual verification on devices still required.
+
+Broken front wall sections no longer block passage onto platform; room side/back edges retain safe player boundaries. Glass blocks loose items until broken.
