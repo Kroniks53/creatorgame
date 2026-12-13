@@ -32,3 +32,12 @@ Mobile: separate Sit and Crouch buttons. Player can nudge a dropped book with th
 - Procedurally rigged full stylized body with continuous tapered limbs, clothing, shoes, hands with fingers, head and face; first-person hides head and optionally body.
 - C / С toggles sneaking; hold Ctrl to sneak; mobile Sneak toggles. X still sits on floor.
 - Room expansion, additional books, blanket and axe/destruction are separate future patches.
+
+
+## Patch 1.4 — Sandbox
+- Fixed visible first-person neck cut and thin lamp ray tolerance (12 mm).
+- Animated door and 16 × 12 m outdoor platform, 24 reusable colored foam cubes, R / К to stack on targeted cube or place on surface. Q drops, RMB throws; mobile buttons.
+- Pakludosha vendor, 30 initial coins, watermelons cost 5; purchased fruit is a physical carryable object.
+- Physics is approximate upright box collision and stacking; no full rigid-body rotation for cubes or fruit. Room books retain existing physics.
+
+- Player collides with props, can nudge floor cubes by walking into them and can jump on a cube. Books also collide with loose sandbox props.
