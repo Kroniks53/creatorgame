@@ -53,3 +53,11 @@ Broken front wall sections no longer block passage onto platform; room side/back
 All movable objects now use one approximate rigid-body solver: mass-dependent throws and pairwise impulses, rotating AABB bounds, gravity, friction, restitution and sleep. Wall sections spawn physical rubble; left-wall picture and back-wall frame/curtains detach. Web Audio procedural spatial sound, surface-dependent steps, impacts, doors, switches and volume control. Not a full OBB/SAT or mesh physics solver; sounds synthesized, not recordings. Existing reset restores items and attachments.
 
 Door trim sections and the entrance door detach with their respective supports. Door mass 12 kg; large detached fixtures cannot be carried. Some rubble falls inward and some off the platform. Audio has a noise/tone mixer and a 22-voice limit.
+
+
+## Patch 1.7 — Inventory & Survival
+- Vendored Cannon.js 0.6.2 (MIT, original license in vendor/cannon.min.js); SAP broadphase, oriented box and sphere contacts, quaternion rotation and native sleep; no forced orientation snapping. Existing furniture colliders remain approximations. Reuses BVH for identical geometry; caps shadow refresh to 30 Hz during motion.
+- Curtains and rod isolated by material and geometry, fall separately with rear wall. Footsteps generated from short heel/toe filtered noise samples, no pitched oscillator; device listening required.
+- Five quick slots and ten backpack slots, I opens inventory, 1–5 / wheel select, backpack click swaps with selected quick slot. Stored objects are absent from physics. H eats held watermelon (+25 HP). Health, falls, moving-object damage, death and respawn retaining world and inventory. Jump over rails to fall into void. Q/RMB still drop/throw; R still places cubes.
+
+Foam friction reduced and throws strengthened for easier tower collapse; contact wake-up for nearby stacked cubes. Independent footstep volume. Backpack pickups do not change the selected quick slot.
