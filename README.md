@@ -65,3 +65,7 @@ Foam friction reduced and throws strengthened for easier tower collapse; contact
 
 ## Patch 1.7.1 — Polish
 Context actions (E, Tab alternatives, LMB use held item); short prompts near crosshair and no routine confirmations. SVG item icons, drag-and-drop slots; pickups fill quick slots only. Eating animation 1.35s. Player support includes rails and loose props; step-up, outdoor crouch fix, fixed shoulder camera. Closed limb meshes and separate first-person lower body/forearms. Roof collapses into six physical panels if support walls are lost. Curtains use damped thin bodies. Moving surfaces avoid stale self-shadow and local-space textures reduce swimming. Browser visual checks still needed.
+
+
+## Patch 1.8 — NPC & World
+Stable first-person viewmodel independent of physics release position; safe release search, no collision-driven zoom. Separate legs and held-item arms; R places cubes and X sits/stands, E uses a single contextual action, no Tab. E eats watermelon even at full health; folded blanket must be spread before sleeping. Surface-specific steps use actual contact. Rounded foam meshes, material details, mesh-derived cached PNG inventory previews. NPC animated walking, platform grid BFS, obstacle avoidance, follow/dialogue, day trade/evening patrol/night rest, stock and resale. Ten-minute day/night cycle with smooth light transition; manual time controls remain in settings. Geometry still loaded from 13 source chunks; migration to a compact scene format is deferred to 2.0.
