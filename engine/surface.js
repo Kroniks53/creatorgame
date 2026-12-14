@@ -26,7 +26,7 @@ function create(T){
   if(staticAO&&world)shader.fragmentShader=shader.fragmentShader.replace('#include <aomap_fragment>','#include <aomap_fragment>\nfloat roomOcc=1.;vec3 q=roomLocal;if(abs(q.x)<2.13&&abs(q.z)<1.64){float eL=(1.-smoothstep(0.,.26,q.x+2.))*roomWalls.x;float eR=(1.-smoothstep(0.,.26,2.-q.x))*roomWalls.y;float eB=(1.-smoothstep(0.,.26,q.z+1.5))*roomWalls.z;float eF=(1.-smoothstep(0.,.26,1.5-q.z))*roomWalls.w;roomOcc-=.21*max(max(eL,eR),max(eB,eF));if(q.y<.095&&q.y>-.03){float d=min(min(roomRect(q.xz,vec2(-1.23,-.25),vec2(.61,1.06)),roomRect(q.xz,vec2(.62,-1.04),vec2(.75,.33))),roomRect(q.xz,vec2(1.69,.7),vec2(.30,.55)));roomOcc*=.58+.42*smoothstep(0.,.28,d);}}float roomOccFinal=mix(1.,roomOcc,roomAO);reflectedLight.indirectDiffuse*=roomOccFinal;reflectedLight.indirectSpecular*=mix(1.,roomOccFinal,.55);');
  }
  function apply(m,{tex,staticAO,platform,world}){if(!tex&&!staticAO&&!platform)return;m.onBeforeCompile=shader=>inject(shader,tex,staticAO,platform,world);m.customProgramCacheKey=()=>['room201',tex,+staticAO,+platform,+world].join('-');}
- function quality(q){uniforms.roomDetail.value=q==='high'?1:q==='medium'?.46:0;uniforms.roomAO.value=q==='low'?.55:.85;}
+ function quality(q,night=0){uniforms.roomDetail.value=q==='high'?1:q==='medium'?.60:.14;uniforms.roomAO.value=(q==='low'?.55:.85)*(1-.18*night);}
  function walls(d){uniforms.roomWalls.value.set(d.wallLeft>0?1:0,d.wallRight>0?1:0,d.wallBack>0?1:0,((d.wallFrontL>0?1:0)+(d.wallFrontR>0?1:0))*.5);}
  return {apply,quality,walls,inject,uniforms};
 }

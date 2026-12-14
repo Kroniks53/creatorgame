@@ -13,3 +13,5 @@ The migration was exercised using the committed compressed GLB and real Cannon.j
 New procedural PBR surface and lighting modules. Analytic static AO (not lightmaps), platform joints, filtered material detail and high-quality micro normals; procedural sky environment, desk spotlight and medium/high lamp shadows, screen fill, day/night viewmodel lighting. Actor poses and held-object transitions trigger scheduled shadow refresh. GLB and gameplay are unchanged. Versioned resource URLs and offline cache. Real GPU/mobile testing still required. See [PROJECT_KNOWLEDGE.md](PROJECT_KNOWLEDGE.md).
 
 Validation for 2.0.1: 29/29 gameplay/bootstrap/version checks with real Cannon.js and GLB; 18/18 CPU-side Three.js checks, including shader injection into actual r160 templates, environment, lights, shadow scheduling, AO and cache version. No real GPU shader compilation, visual output, audio or mobile FPS validation. User confirmed 2.0 migration worked before this patch.
+
+2.0.2: shared map NPC anchor; night fill and material readability. Night patrol/rest behavior retained. Visual verification pending.
