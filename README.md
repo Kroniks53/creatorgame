@@ -61,3 +61,7 @@ Door trim sections and the entrance door detach with their respective supports. 
 - Five quick slots and ten backpack slots, I opens inventory, 1–5 / wheel select, backpack click swaps with selected quick slot. Stored objects are absent from physics. H eats held watermelon (+25 HP). Health, falls, moving-object damage, death and respawn retaining world and inventory. Jump over rails to fall into void. Q/RMB still drop/throw; R still places cubes.
 
 Foam friction reduced and throws strengthened for easier tower collapse; contact wake-up for nearby stacked cubes. Independent footstep volume. Backpack pickups do not change the selected quick slot.
+
+
+## Patch 1.7.1 — Polish
+Context actions (E, Tab alternatives, LMB use held item); short prompts near crosshair and no routine confirmations. SVG item icons, drag-and-drop slots; pickups fill quick slots only. Eating animation 1.35s. Player support includes rails and loose props; step-up, outdoor crouch fix, fixed shoulder camera. Closed limb meshes and separate first-person lower body/forearms. Roof collapses into six physical panels if support walls are lost. Curtains use damped thin bodies. Moving surfaces avoid stale self-shadow and local-space textures reduce swimming. Browser visual checks still needed.
