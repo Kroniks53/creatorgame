@@ -6,7 +6,7 @@ function create(T,scene){
  const signature=parts=>parts.map(p=>p.mesh.name).join('|');
  function build(parts){
   const pos=[],nor=[],col=[],joint=[],weight=[],ix=[],bones=parts.map(()=>new T.Bone()),rootBone=new T.Bone();
-  const rest=parts.map(p=>new T.Matrix4().fromArray(p.model));const parents=[],last={},limbs=[],skip=new Set();
+  const rest=parts.map(p=>new T.Matrix4().fromArray(p.bindModel||p.model));const parents=[],last={},limbs=[],skip=new Set();
   for(let i=0;i<parts.length;i++){
    const n=parts[i].mesh.name;let parent=-1;
    if(n==='pelvis')parent=-1;else if(n==='torso'||n==='npcTorso')parent=last.pelvis??-1;else if(n==='neck'||n==='sleeve'||n==='npcSleeve')parent=last.torso??last.npcTorso??-1;
@@ -46,7 +46,7 @@ function create(T,scene){
   const material=new T.MeshStandardMaterial({vertexColors:true,roughness:.82,metalness:0,side:T.DoubleSide});
   const mesh=new T.SkinnedMesh(geo,material);mesh.add(rootBone);mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;
   function pose(p){for(let i=0;i<bones.length;i++){tmp.fromArray(p[i].model);if(parents[i]>=0){inv.fromArray(p[parents[i]].model).invert();tmp.premultiply(inv);}bones[i].matrix.copy(tmp);bones[i].matrixWorldNeedsUpdate=true;}mesh.updateMatrixWorld(true);}
-  pose(parts);const skeleton=new T.Skeleton(bones);mesh.bind(skeleton,new T.Matrix4());mesh.normalizeSkinWeights();scene.add(mesh);
+  pose(parts.map((p,i)=>({...p,model:rest[i].elements})));const skeleton=new T.Skeleton(bones);mesh.bind(skeleton,new T.Matrix4());mesh.normalizeSkinWeights();scene.add(mesh);pose(parts);
   return {mesh,material,skeleton,pose,sig:signature(parts),dispose(){mesh.removeFromParent();geo.dispose();material.dispose();skeleton.dispose();}};
  }
  function sync(parts,env){const groups=new Map(),used=new Set();for(const a of actors.values())a.mesh.visible=false;for(const p of parts){if(!p.actor||p.actor==='fp'||p.viewModel)continue;if(!groups.has(p.actor))groups.set(p.actor,[]);groups.get(p.actor).push(p);}

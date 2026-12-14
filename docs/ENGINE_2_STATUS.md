@@ -17,3 +17,7 @@ Validation for 2.0.1: 29/29 gameplay/bootstrap/version checks with real Cannon.j
 2.0.2: shared map NPC anchor; night fill and material readability. Night patrol/rest behavior retained. Visual verification pending.
 
 2.0.3: procedural weighted skinned characters in PBR world pass; original solver and first-person parts retained. No authored Blender model or external animations yet.
+
+2.0.4: five replacement meshes in assets/detail.glb.gz, merge by stable IDs; procedural sound update and optional audio manifest. No new collider topology, recorded audio, general glTF importer or baked lighting. Tests must use merged asset.
+
+Candidate validation: 44/44 gameplay and data checks, 18/18 CPU Three.js adapter checks. Final compressed detail asset: 101158 bytes, 787752 raw; canonical bind pose used for both actors. GPU, audio listening and mobile FPS unverified. Local Chromium cannot resolve GitHub.

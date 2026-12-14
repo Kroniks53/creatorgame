@@ -90,3 +90,8 @@ Run `node tools/test-room.mjs` for a headless gameplay regression test (mock gra
 
 ### 2.0.1 Lighting & Materials
 See [project knowledge and version history](docs/PROJECT_KNOWLEDGE.md). The HUD and F3 identify 2.0.1; the graphics presets affect detail and lamp shadows. The procedural environment and AO are not baked illumination.
+
+### 2.0.2–2.0.4
+NPC anchor, night lighting, procedural skinned world characters, detailed replacement asset GLB and updated synthesized footsteps. `node tools/build-detail.mjs` regenerates `assets/detail.glb.gz` (`--raw` also exports GLB); existing `build-room.mjs` regenerates the base asset. `tools/test-room.mjs` uses both. See `docs/PROJECT_KNOWLEDGE.md`.
+
+`node tools/test-render.mjs` checks CPU skinning and shader templates using real Three.js, not GPU pixels.
