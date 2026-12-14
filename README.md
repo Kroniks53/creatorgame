@@ -69,3 +69,11 @@ Context actions (E, Tab alternatives, LMB use held item); short prompts near cro
 
 ## Patch 1.8 — NPC & World
 Stable first-person viewmodel independent of physics release position; safe release search, no collision-driven zoom. Separate legs and held-item arms; R places cubes and X sits/stands, E uses a single contextual action, no Tab. E eats watermelon even at full health; folded blanket must be spread before sleeping. Surface-specific steps use actual contact. Rounded foam meshes, material details, mesh-derived cached PNG inventory previews. NPC animated walking, platform grid BFS, obstacle avoidance, follow/dialogue, day trade/evening patrol/night rest, stock and resale. Ten-minute day/night cycle with smooth light transition; manual time controls remain in settings. Geometry still loaded from 13 source chunks; migration to a compact scene format is deferred to 2.0.
+
+
+## Patch 1.9 — Engine Tools
+- First-person body off by default; optional legs without pelvis, held hands remain. Narrower shoes, corrected forward toe shape, wider stance and smoothed NPC gait.
+- Left click places held books on clear horizontal support, using raycast and collision checks.
+- F2 developer console (whitelisted commands only), F3 timing HUD, F4 collision wireframes from actual Cannon shapes plus player/NPC approximations, F6 independent camera (world simulation frozen). CPU timing is not GPU timing. Draw calls and submitted triangles include shadow passes.
+- Manual localStorage save/load, schema 1: positions, physical state, destroyed geometry, inventory, time, NPC and player. Save is local to browser/origin; no cross-device sync.
+- See docs/ENGINE_2_PLAN.md for migration contract.
