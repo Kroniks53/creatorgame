@@ -1,0 +1,2 @@
+/* Optional local recorded samples; existing synthesizer remains the fallback. */
+(function(root){'use strict';const samples=new Map(),pending=new Set();function get(context,kind,variant){const key=kind+'-'+variant;if(!samples.has(key)&&!pending.has(key)){pending.add(key);fetch('assets/audio/'+key+'.ogg').then(r=>{if(!r.ok)throw Error('not available');return r.arrayBuffer();}).then(b=>context.decodeAudioData(b)).then(b=>samples.set(key,b)).catch(()=>{});}return samples.get(key)||null;}root.Room2Audio={get};})(globalThis);

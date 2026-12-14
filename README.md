@@ -77,3 +77,7 @@ Stable first-person viewmodel independent of physics release position; safe rele
 - F2 developer console (whitelisted commands only), F3 timing HUD, F4 collision wireframes from actual Cannon shapes plus player/NPC approximations, F6 independent camera (world simulation frozen). CPU timing is not GPU timing. Draw calls and submitted triangles include shadow passes.
 - Manual localStorage save/load, schema 1: positions, physical state, destroyed geometry, inventory, time, NPC and player. Save is local to browser/origin; no cross-device sync.
 - See docs/ENGINE_2_PLAN.md for migration contract.
+
+
+## Engine 2.0 preview
+See [migration status](docs/ENGINE_2_STATUS.md). Run `node tools/build-room.mjs` then use the usual HTTP server. 1.9 remains the baseline.
