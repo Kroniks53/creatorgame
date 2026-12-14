@@ -87,3 +87,6 @@ See [migration status](docs/ENGINE_2_STATUS.md). Run `node tools/build-room.mjs`
 The browser now reads `assets/room.glb.gz` and `assets/room01.json`. Run `python -m http.server 8000`; no Node or build step required to play. `node tools/build-room.mjs --raw` rebuilds the scene and exports a raw GLB for DCC inspection. The old geometry chunks are build inputs only. See [migration status](docs/ENGINE_2_STATUS.md).
 
 Run `node tools/test-room.mjs` for a headless gameplay regression test (mock graphics). The renderer name is shown in the HUD. For visual comparison use `?renderer=legacy`.
+
+### 2.0.1 Lighting & Materials
+See [project knowledge and version history](docs/PROJECT_KNOWLEDGE.md). The HUD and F3 identify 2.0.1; the graphics presets affect detail and lamp shadows. The procedural environment and AO are not baked illumination.
