@@ -81,3 +81,9 @@ Stable first-person viewmodel independent of physics release position; safe rele
 
 ## Engine 2.0 preview
 See [migration status](docs/ENGINE_2_STATUS.md). Run `node tools/build-room.mjs` then use the usual HTTP server. 1.9 remains the baseline.
+
+
+### Engine 2.0 migration build
+The browser now reads `assets/room.glb.gz` and `assets/room01.json`. Run `python -m http.server 8000`; no Node or build step required to play. `node tools/build-room.mjs --raw` rebuilds the scene and exports a raw GLB for DCC inspection. The old geometry chunks are build inputs only. See [migration status](docs/ENGINE_2_STATUS.md).
+
+Run `node tools/test-room.mjs` for a headless gameplay regression test (mock graphics). The renderer name is shown in the HUD. For visual comparison use `?renderer=legacy`.
