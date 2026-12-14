@@ -15,3 +15,5 @@ New procedural PBR surface and lighting modules. Analytic static AO (not lightma
 Validation for 2.0.1: 29/29 gameplay/bootstrap/version checks with real Cannon.js and GLB; 18/18 CPU-side Three.js checks, including shader injection into actual r160 templates, environment, lights, shadow scheduling, AO and cache version. No real GPU shader compilation, visual output, audio or mobile FPS validation. User confirmed 2.0 migration worked before this patch.
 
 2.0.2: shared map NPC anchor; night fill and material readability. Night patrol/rest behavior retained. Visual verification pending.
+
+2.0.3: procedural weighted skinned characters in PBR world pass; original solver and first-person parts retained. No authored Blender model or external animations yet.

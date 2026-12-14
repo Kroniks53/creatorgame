@@ -12,13 +12,13 @@ function characterParts(st,bodyMeshes,propHold,forward){const {x,z,yaw,jump,seat
   for(const s of [-1,1]){ell('skin',local(s*.102,e[1]-.018,-.054+lean),.019,.034,.023);ell('eye',local(s*.040,e[1]+.003,.042+lean),.023,.014,.009);ell('pupil',local(s*.040,e[1]+.003,.050+lean),.009,.010,.006);}
   ell('skin',local(0,e[1]-.030,.051+lean),.019,.028,.025);ell('mouth',local(0,e[1]-.074,.038+lean),.031,.006,.007);}
  for(const s of [-1,1]){
-  const phase=walkPhase+(s===1?Math.PI:0),gait=sit?0:(st.gait??(walking?1:0)),stride=gait*(crouched?.10:.17)*Math.sin(phase),lift=gait*Math.max(0,Math.cos(phase))*(crouched?.035:.065);
+  const phase=walkPhase+(s===1?Math.PI:0),gait=sit?0:(st.gait??(walking?1:0)),cycle=((phase/(2*Math.PI))%1+1)%1,swingT=cycle<.42?cycle/.42:0,stanceT=cycle>=.42?(cycle-.42)/.58:0,smooth=swingT*swingT*(3-2*swingT),stride=gait*(crouched?.105:.185)*(cycle<.42?-1+2*smooth:1-2*stanceT),lift=gait*(cycle<.42?Math.sin(swingT*Math.PI):0)*(crouched?.042:.080);
   let hip=local(s*.115,hipY,first?-.16:-.055),knee,ankle,footBase;
   if(seated==='floor'){knee=local(s*.20,.17,.27);ankle=local(s*.14,.095,.57);footBase=.018;}
   else if(seated==='chair'||seated==='bed'){knee=local(s*.118,hipY-.035,.32);ankle=local(s*.12,.10,.46);footBase=.018;}
-  else{knee=local(s*.128,feet+(crouched?.30:.45)+lift*.3,crouched?.19+stride*.42:.025+stride*.42);ankle=local(s*.132,feet+.095+lift,crouched?-.02+stride:stride);footBase=feet+lift+.018;}
+  else{knee=local(s*.128,feet+(crouched?.30:.45)+lift*.3+(st.airborne?.035:0),crouched?.19+stride*.42:.035+stride*.42+(st.airborne?.11:0));ankle=local(s*.132,feet+.095+lift+(st.airborne?.075:0),crouched?-.02+stride:stride+(st.airborne?.12:0));footBase=feet+lift+.018+(st.airborne?.075:0);}
   if(!first||showLegs){bone('upperLeg',hip,knee,.093,.092);bone('lowerLeg',knee,ankle,.076,.073);
-  const toe=offset(ankle,f,.049),base=[toe[0],footBase,toe[2]],sx=right.map(v=>v*.066),sz=f.map(v=>v*.122);
+  const toe=offset(ankle,f,.049),base=[toe[0],footBase,toe[2]],sx=right.map(v=>v*.060),sz=f.map(v=>v*.119);
   inst('sole',base,sx,up.map(v=>v*.026),sz.map(v=>-v));inst('boot',offset(base,up,.022),sx,up.map(v=>v*.106),sz.map(v=>-v));}
   // Arm joints remain attached to shoulders rather than to the screen.
   let shoulder=offset(shoulders,right,s*.18),elbow=local(s*.245,shoulderY-.265,-.025-stride*.30),wrist=local(s*.222,shoulderY-.48,.08-stride*.48);
